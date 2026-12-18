@@ -1,0 +1,1045 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zam Zam Perfumes LLC — Wholesale Order Form (2026–2027)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #141416;
+      --charcoal: #222226;
+      --gold: #C59B38;
+      --gold-dark: #9B7723;
+      --gold-soft: #F7F1E3;
+      --cream: #FAF8F5;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream);
+      color: #1F2024;
+      -webkit-font-smoothing: antialiased;
+    }
+    .bg-obsidian { background-color: var(--obsidian); }
+    .bg-charcoal { background-color: var(--charcoal); }
+    .text-gold { color: var(--gold); }
+    .bg-gold { background-color: var(--gold); }
+    .bg-gold-soft { background-color: var(--gold-soft); }
+    .border-gold { border-color: var(--gold); }
+    .chip-active {
+      background-color: var(--obsidian);
+      color: #E5C365;
+      border-color: var(--obsidian);
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+    @media print {
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      body { background: #FFFFFF !important; font-size: 11px; }
+      .print-break-avoid { break-inside: avoid; }
+    }
+    .print-only { display: none; }
+  </style>
+</head>
+<body class="pb-28">
+
+  <!-- TOP BRAND HEADER -->
+  <header class="bg-obsidian text-white border-b-2 border-gold sticky top-0 z-30 shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5 text-gold"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-wide text-[#E5C365] leading-tight">ZAM ZAM PERFUMES LLC</h1>
+            <span class="hidden sm:inline text-xs text-neutral-400">|</span>
+            <span class="hidden sm:inline text-sm text-neutral-200 font-medium" dir="rtl">زمزم للعطور ذ.م.م</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-neutral-400 truncate">Wholesale Order Form 2026–2027 • UAE &amp; International</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs">
+        <a href="https://wa.me/971559786229" target="_blank" rel="noopener noreferrer"
+           class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-600/30 transition">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          +971 55 978 6229
+        </a>
+        <button id="toggleManagerBtn" type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-neutral-100 border border-white/15 hover:bg-white/20 transition font-medium">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-gold"></i>
+          <span id="managerBtnLabel">Rate Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRINT HEADER (ONLY SHOWN IN PDF/PRINT) -->
+  <div class="print-only max-w-5xl mx-auto px-4 pt-4 pb-3 border-b-2 border-neutral-900 mb-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h1 class="text-2xl font-extrabold tracking-wide text-neutral-900">ZAM ZAM PERFUMES LLC</h1>
+        <p class="text-xs text-neutral-600">Wholesale Order Confirmation (2026–2027) • United Arab Emirates</p>
+        <p class="text-xs text-neutral-600 mt-0.5">Email: info@zamzamperfumes.com • WhatsApp: +971 55 978 6229</p>
+      </div>
+      <div class="text-right">
+        <div class="text-sm font-bold text-neutral-900" id="printRef">Order Draft</div>
+        <div class="text-xs text-neutral-600" id="printDate"></div>
+        <div class="text-xs font-semibold text-neutral-800 mt-1" id="printTierBadge"></div>
+      </div>
+    </div>
+    <div id="printCustomerBox" class="mt-3 p-2.5 border border-neutral-300 rounded text-xs grid grid-cols-2 gap-x-6 gap-y-1"></div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
+
+    <!-- PRICING & RATE CONTROL PANEL (Manager / Tier Lock) -->
+    <section id="managerPanel" class="bg-white rounded-2xl border border-[#E5DEC9] shadow-sm p-4 sm:p-5 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-sm font-bold text-neutral-900 flex items-center gap-2">
+            <i data-lucide="badge-percent" class="w-4 h-4 text-gold"></i>
+            Pricing Tier &amp; Tax Controls
+          </h2>
+          <p class="text-xs text-neutral-500 mt-0.5" id="tierDescription">
+            Auto mode applies slab rates by total qty: 12–48 pcs (Tier 1), 48–96 pcs (Tier 2), 96–144+ pcs (Tier 3).
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="lockCustomerBtn" type="button"
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-neutral-200 hover:bg-neutral-50 transition text-neutral-700">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <span id="lockBtnText">Lock for Customer</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="tierControlsGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+        <div class="lg:col-span-6">
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-500 mb-1.5">Active Price Slab</label>
+          <div class="flex flex-wrap gap-1.5" id="tierButtons">
+            <button type="button" data-tier="auto" class="tier-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 transition chip-active">Auto Slab</button>
+            <button type="button" data-tier="t1" class="tier-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100 transition">1–4 Doz (T1)</button>
+            <button type="button" data-tier="t2" class="tier-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100 transition">4–8 Doz (T2)</button>
+            <button type="button" data-tier="t3" class="tier-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100 transition">8–12 Doz (T3)</button>
+            <button type="button" data-tier="vip" class="tier-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100 transition">Custom / VIP</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3">
+          <label for="vatSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-500 mb-1.5">VAT Treatment</label>
+          <select id="vatSelect" class="w-full px-3 py-1.5 rounded-lg border border-neutral-300 text-xs font-medium bg-white focus:outline-none focus:ring-2 focus:ring-[#C59B38]">
+            <option value="5">UAE Local (5% VAT)</option>
+            <option value="0">Export / Zero-Rated (0% VAT)</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-3">
+          <label for="extraDiscount" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-500 mb-1.5">Extra Discount (AED)</label>
+          <input id="extraDiscount" type="number" min="0" step="0.01" placeholder="0.00"
+                 class="w-full px-3 py-1.5 rounded-lg border border-neutral-300 text-xs font-medium bg-white focus:outline-none focus:ring-2 focus:ring-[#C59B38]" />
+        </div>
+      </div>
+
+      <!-- Locked Notice -->
+      <div id="lockedNotice" class="hidden mt-2 flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+        <span class="flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-4 h-4 text-amber-700 shrink-0"></i>
+          Customer View Active — Pricing locked to <strong id="lockedTierName">Tier 1</strong>. Other rate tiers are hidden.
+        </span>
+        <button id="unlockBtn" type="button" class="font-semibold underline hover:text-amber-950 shrink-0">Unlock (Manager)</button>
+      </div>
+    </section>
+
+    <!-- CUSTOMER DETAILS CARD -->
+    <section class="bg-white rounded-2xl border border-[#E5DEC9] shadow-sm p-4 sm:p-5 no-print">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold text-neutral-900 flex items-center gap-2">
+          <i data-lucide="user-round" class="w-4 h-4 text-gold"></i>
+          Customer &amp; Delivery Details
+        </h2>
+        <span class="text-[11px] text-neutral-400">* Required for WhatsApp order</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <label for="custCompany" class="block text-xs font-medium text-neutral-600 mb-1">Company / Shop Name *</label>
+          <input id="custCompany" type="text" placeholder="e.g. Al Noor Perfumes LLC"
+                 class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C59B38]" />
+        </div>
+        <div>
+          <label for="custName" class="block text-xs font-medium text-neutral-600 mb-1">Contact Person *</label>
+          <input id="custName" type="text" placeholder="Full Name"
+                 class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C59B38]" />
+        </div>
+        <div>
+          <label for="custPhone" class="block text-xs font-medium text-neutral-600 mb-1">Phone / WhatsApp *</label>
+          <input id="custPhone" type="tel" placeholder="+971 5X XXX XXXX"
+                 class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C59B38]" />
+        </div>
+        <div>
+          <label for="custEmail" class="block text-xs font-medium text-neutral-600 mb-1">Email Address</label>
+          <input id="custEmail" type="email" placeholder="buyer@company.com"
+                 class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C59B38]" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="custAddress" class="block text-xs font-medium text-neutral-600 mb-1">Full Delivery Address *</label>
+          <input id="custAddress" type="text" placeholder="Shop No., Building, Street, Area"
+                 class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C59B38]" />
+        </div>
+        <div>
+          <label for="custEmirate" class="block text-xs font-medium text-neutral-600 mb-1">Emirate / Country *</label>
+          <input id="custEmirate" type="text" placeholder="e.g. Dubai, UAE" value="Dubai, UAE"
+                 class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C59B38]" />
+        </div>
+        <div>
+          <label for="custTRN" class="block text-xs font-medium text-neutral-600 mb-1">TRN Number (UAE)</label>
+          <input id="custTRN" type="text" placeholder="15-digit TRN (optional)"
+                 class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C59B38]" />
+        </div>
+        <div>
+          <label for="custPayment" class="block text-xs font-medium text-neutral-600 mb-1">Payment Mode</label>
+          <select id="custPayment" class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#C59B38]">
+            <option>Bank Transfer</option>
+            <option>Cash</option>
+            <option>Cash on Delivery (COD)</option>
+            <option>Credit (30 Days)</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2 lg:col-span-3">
+          <label for="custNotes" class="block text-xs font-medium text-neutral-600 mb-1">Delivery Instructions / Notes</label>
+          <input id="custNotes" type="text" placeholder="e.g. Urgent dispatch, export packing, preferred delivery time..."
+                 class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C59B38]" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT CATALOG SECTION -->
+    <section class="bg-white rounded-2xl border border-[#E5DEC9] shadow-sm overflow-hidden">
+      <!-- Search & Filter Toolbar -->
+      <div class="p-4 sm:p-5 border-b border-neutral-100 space-y-3 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="relative flex-1 min-w-[220px]">
+            <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="searchInput" type="text" placeholder="Search perfume name, item code (FG-0011), or barcode..."
+                   class="w-full pl-9 pr-3 py-2 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C59B38]" />
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="selectedOnlyBtn" type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100 transition">
+              <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+              Selected Only (<span id="selectedBadgeCount">0</span>)
+            </button>
+            <button id="clearFiltersBtn" type="button"
+                    class="px-3 py-2 rounded-xl text-xs font-semibold border border-neutral-200 text-neutral-600 hover:bg-neutral-100 transition">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" id="sizeChips">
+          <button type="button" data-size="ALL" class="size-chip px-3 py-1 rounded-full text-xs font-semibold border transition chip-active">All (63)</button>
+          <button type="button" data-size="Spray 100 ml" class="size-chip px-3 py-1 rounded-full text-xs font-semibold border border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100 transition">100 ml (29)</button>
+          <button type="button" data-size="Spray 80 ml" class="size-chip px-3 py-1 rounded-full text-xs font-semibold border border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100 transition">80 ml (6)</button>
+          <button type="button" data-size="Spray 70 ml" class="size-chip px-3 py-1 rounded-full text-xs font-semibold border border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100 transition">70 ml (4)</button>
+          <button type="button" data-size="Spray 60 ml" class="size-chip px-3 py-1 rounded-full text-xs font-semibold border border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100 transition">60 ml (4)</button>
+          <button type="button" data-size="Spray 50 ml" class="size-chip px-3 py-1 rounded-full text-xs font-semibold border border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100 transition">50 ml (12)</button>
+          <button type="button" data-size="Spray 40 ml" class="size-chip px-3 py-1 rounded-full text-xs font-semibold border border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100 transition">40 ml (8)</button>
+        </div>
+      </div>
+
+      <!-- Product Table (Desktop) / Responsive Rows -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-obsidian text-white text-[11px] uppercase tracking-wider">
+              <th class="py-3 px-3 text-center w-12">#</th>
+              <th class="py-3 px-3">Product</th>
+              <th class="py-3 px-3 hidden sm:table-cell">Size</th>
+              <th class="py-3 px-3 hidden md:table-cell">Barcode</th>
+              <th class="py-3 px-3 text-right">Unit Rate (AED)</th>
+              <th id="vipColHeader" class="py-3 px-3 text-right hidden no-print">Custom Rate</th>
+              <th class="py-3 px-3 text-center w-44">Order Qty (Pcs)</th>
+              <th class="py-3 px-3 text-right w-32">Line Total</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody" class="divide-y divide-neutral-100 text-sm"></tbody>
+        </table>
+      </div>
+
+      <!-- Empty search state -->
+      <div id="emptyState" class="hidden py-12 text-center px-4">
+        <i data-lucide="package-search" class="w-10 h-10 text-neutral-300 mx-auto mb-2"></i>
+        <p class="text-sm font-semibold text-neutral-700">No matching products found</p>
+        <p class="text-xs text-neutral-400 mt-1">Try clearing your search or switching size filter.</p>
+      </div>
+
+      <!-- Print Footer Totals -->
+      <div id="printTotalsBox" class="print-only p-4 border-t-2 border-neutral-900 mt-2 flex justify-end">
+        <div class="w-72 space-y-1 text-xs" id="printTotalsContent"></div>
+      </div>
+    </section>
+
+    <!-- MANAGER QUICK TIP (Hidden in customer locked mode & print) -->
+    <div id="managerTipBox" class="bg-[#F6EFE1] border border-[#E2CFA3] rounded-xl p-3.5 text-xs text-neutral-700 flex items-start gap-2.5 no-print">
+      <i data-lucide="info" class="w-4 h-4 text-[#9B7723] shrink-0 mt-0.5"></i>
+      <div>
+        <strong class="text-neutral-900">Pro Tip for Manager &amp; Sales Team:</strong>
+        To send a customer a fixed rate sheet, select their tier above and click <strong>Lock for Customer</strong> (PIN: <code class="px-1.5 py-0.5 bg-white rounded border border-[#E2CFA3] font-semibold">2026</code>), or share with URL parameter like <code class="px-1.5 py-0.5 bg-white rounded border border-[#E2CFA3]">?tier=2</code>.
+        Amber barcode badge flags the 2 duplicate barcodes found in the source PDFs (<code class="font-semibold">632556996898</code> &amp; <code class="font-semibold">632556996881</code>).
+      </div>
+    </div>
+
+  </main>
+
+  <!-- STICKY BOTTOM ORDER BAR -->
+  <div class="fixed bottom-0 inset-x-0 bg-obsidian text-white border-t-2 border-gold shadow-2xl z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4 sm:gap-6">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-neutral-400">Qty / SKUs</div>
+          <div class="text-sm sm:text-base font-bold">
+            <span id="barQty">0</span> pcs <span class="text-xs font-normal text-neutral-400">(<span id="barDoz">0.0</span> doz • <span id="barSkus">0</span> items)</span>
+          </div>
+        </div>
+        <div class="hidden sm:block h-8 w-px bg-white/15"></div>
+        <div class="hidden sm:block">
+          <div class="text-[10px] uppercase tracking-wider text-neutral-400">Active Rate</div>
+          <div class="text-xs font-semibold text-[#E5C365]" id="barTier">Tier 1 (1–4 Doz)</div>
+        </div>
+        <div class="h-8 w-px bg-white/15"></div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-neutral-400">Grand Total</div>
+          <div class="text-base sm:text-lg font-extrabold text-[#E5C365]" id="barTotal">AED 0.00</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="openDrawerBtn" type="button"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gold text-neutral-950 font-bold text-xs sm:text-sm hover:bg-[#d8ad45] transition shadow-sm">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+          Review &amp; Send
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER ORDER SUMMARY DRAWER -->
+  <div id="drawerBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 hidden no-print"></div>
+  <aside id="orderDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col no-print">
+    <div class="bg-obsidian text-white px-5 py-4 flex items-center justify-between border-b border-gold/40">
+      <div>
+        <h3 class="text-base font-bold text-[#E5C365]">Order Summary</h3>
+        <p class="text-xs text-neutral-400" id="drawerSubtitle">0 items selected</p>
+      </div>
+      <button id="closeDrawerBtn" type="button" class="p-1.5 rounded-lg hover:bg-white/10 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="drawerItems" class="flex-1 overflow-y-auto p-5 space-y-2.5"></div>
+
+    <div class="border-t border-neutral-200 bg-neutral-50 p-5 space-y-3">
+      <div class="space-y-1.5 text-xs">
+        <div class="flex justify-between text-neutral-600">
+          <span>Subtotal (Excl. VAT)</span>
+          <span class="font-semibold text-neutral-900" id="sumSubtotal">AED 0.00</span>
+        </div>
+        <div class="flex justify-between text-neutral-600" id="discountRow">
+          <span>Extra Discount</span>
+          <span class="font-semibold text-red-600" id="sumDiscount">- AED 0.00</span>
+        </div>
+        <div class="flex justify-between text-neutral-600">
+          <span id="vatLabel">VAT (5%)</span>
+          <span class="font-semibold text-neutral-900" id="sumVat">AED 0.00</span>
+        </div>
+        <div class="flex justify-between text-sm font-extrabold text-neutral-900 pt-2 border-t border-neutral-200">
+          <span>Grand Total</span>
+          <span class="text-[#8A6414]" id="sumGrand">AED 0.00</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2">
+        <button id="sendWhatsappBtn" type="button"
+                class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-sm">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Send Order on WhatsApp
+        </button>
+        <div class="grid grid-cols-3 gap-2">
+          <button id="copyOrderBtn" type="button"
+                  class="inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-800 font-semibold text-xs transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+          </button>
+          <button id="downloadCsvBtn" type="button"
+                  class="inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-800 font-semibold text-xs transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> CSV
+          </button>
+          <button id="printOrderBtn" type="button"
+                  class="inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-800 font-semibold text-xs transition">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i> PDF
+          </button>
+        </div>
+        <button id="openResetModalBtn" type="button"
+                class="w-full py-1.5 text-xs font-medium text-red-600 hover:text-red-700 hover:underline transition">
+          Clear All Quantities
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- IN-PAGE PIN MODAL -->
+  <div id="pinModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl max-w-xs w-full p-5 space-y-3">
+      <h3 class="text-sm font-bold text-neutral-900">Unlock Manager Controls</h3>
+      <p class="text-xs text-neutral-500">Enter manager PIN to switch tiers or edit custom VIP rates (default: 2026).</p>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="Enter PIN"
+             class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C59B38]" />
+      <p id="pinError" class="text-xs text-red-600 hidden">Incorrect PIN. Try 2026.</p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="cancelPinBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-neutral-600 hover:bg-neutral-100">Cancel</button>
+        <button id="submitPinBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian text-[#E5C365]">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-PAGE RESET CONFIRM MODAL -->
+  <div id="resetModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl max-w-xs w-full p-5 space-y-3">
+      <h3 class="text-sm font-bold text-neutral-900">Clear entire order?</h3>
+      <p class="text-xs text-neutral-500">This resets all entered quantities and custom rates back to blank.</p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="cancelResetBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-neutral-600 hover:bg-neutral-100">Cancel</button>
+        <button id="confirmResetBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white">Yes, Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-obsidian text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-gold/40 z-50 hidden no-print"></div>
+
+  <script>
+    const PRODUCTS = [{"sr": 1, "code": "FG-0011", "barcode": "632556996867", "name": "MY CRUSH", "category": "Spray 100 ml", "unit": "Pcs", "t1": 69.09, "t2": 67.09, "t3": 65.09}, {"sr": 2, "code": "FG-0013", "barcode": "632556996843", "name": "FIRST LOVE", "category": "Spray 100 ml", "unit": "Pcs", "t1": 50.73, "t2": 48.73, "t3": 46.73}, {"sr": 3, "code": "FG-0090", "barcode": "629599002389", "name": "RULER", "category": "Spray 80 ml", "unit": "Pcs", "t1": 50.73, "t2": 48.73, "t3": 46.73}, {"sr": 4, "code": "FG-0089", "barcode": "629599002372", "name": "ADDICTIVE", "category": "Spray 80 ml", "unit": "Pcs", "t1": 50.73, "t2": 48.73, "t3": 46.73}, {"sr": 5, "code": "FG-0010", "barcode": "632556996850", "name": "LEATHER LUXE", "category": "Spray 100 ml", "unit": "Pcs", "t1": 50.73, "t2": 48.73, "t3": 46.73}, {"sr": 6, "code": "FG-0078", "barcode": "632556997161", "name": "VISION", "category": "Spray 100 ml", "unit": "Pcs", "t1": 45.22, "t2": 43.22, "t3": 41.22}, {"sr": 7, "code": "FG-0057", "barcode": "632556997550", "name": "DESERT WOOD", "category": "Spray 100 ml", "unit": "Pcs", "t1": 43.38, "t2": 41.38, "t3": 39.38}, {"sr": 8, "code": "FG-0060", "barcode": "632556997543", "name": "MOON", "category": "Spray 100 ml", "unit": "Pcs", "t1": 43.38, "t2": 41.38, "t3": 39.38}, {"sr": 9, "code": "FG-0058", "barcode": "632556997536", "name": "CRYSTAL LEAF", "category": "Spray 100 ml", "unit": "Pcs", "t1": 43.38, "t2": 41.38, "t3": 39.38}, {"sr": 10, "code": "FG-0024", "barcode": "632556997017", "name": "ALIZY POUR FEMME", "category": "Spray 100 ml", "unit": "Pcs", "t1": 43.38, "t2": 41.38, "t3": 39.38}, {"sr": 11, "code": "FG-0017", "barcode": "632556996713", "name": "CHERRY RED", "category": "Spray 100 ml", "unit": "Pcs", "t1": 43.38, "t2": 41.38, "t3": 39.38}, {"sr": 12, "code": "FG-0015", "barcode": "632556996690", "name": "THE ONE ONLY", "category": "Spray 100 ml", "unit": "Pcs", "t1": 43.38, "t2": 41.38, "t3": 39.38}, {"sr": 13, "code": "FG-0018", "barcode": "632556996706", "name": "BLISS", "category": "Spray 100 ml", "unit": "Pcs", "t1": 43.38, "t2": 41.38, "t3": 39.38}, {"sr": 14, "code": "FG-0019", "barcode": "632556996720", "name": "SWEET OUD", "category": "Spray 100 ml", "unit": "Pcs", "t1": 43.38, "t2": 41.38, "t3": 39.38}, {"sr": 15, "code": "FG-0014", "barcode": "632556997598", "name": "ROYAL MUSK", "category": "Spray 100 ml", "unit": "Pcs", "t1": 43.38, "t2": 41.38, "t3": 39.38}, {"sr": 16, "code": "FG-101", "barcode": "6297819544748", "name": "KIYARA BLACK", "category": "Spray 100 ml", "unit": "Pcs", "t1": 39.71, "t2": 37.71, "t3": 35.71}, {"sr": 17, "code": "FG-0069", "barcode": "632556996898", "name": "FAJJAR", "category": "Spray 50 ml", "unit": "Pcs", "t1": 39.71, "t2": 37.71, "t3": 35.71}, {"sr": 18, "code": "FG-0038", "barcode": "632556997154", "name": "OUD CASHMERE", "category": "Spray 80 ml", "unit": "Pcs", "t1": 39.71, "t2": 37.71, "t3": 35.71}, {"sr": 19, "code": "FG-0077", "barcode": "632556996898", "name": "CREATION", "category": "Spray 50 ml", "unit": "Pcs", "t1": 39.71, "t2": 37.71, "t3": 35.71}, {"sr": 20, "code": "FG-0076", "barcode": "632556996881", "name": "VELVET LOVE", "category": "Spray 50 ml", "unit": "Pcs", "t1": 39.71, "t2": 37.71, "t3": 35.71}, {"sr": 21, "code": "FG-0102", "barcode": "6297845012440", "name": "STORM", "category": "Spray 100 ml", "unit": "Pcs", "t1": 39.71, "t2": 37.71, "t3": 35.71}, {"sr": 22, "code": "FG-0083", "barcode": "632556996881", "name": "MY STORY", "category": "Spray 50 ml", "unit": "Pcs", "t1": 39.71, "t2": 37.71, "t3": 35.71}, {"sr": 23, "code": "FG-0037", "barcode": "632556996829", "name": "BEHIND YOU", "category": "Spray 80 ml", "unit": "Pcs", "t1": 39.71, "t2": 37.71, "t3": 35.71}, {"sr": 24, "code": "FG-0075", "barcode": "632556996874", "name": "DUBAI MUSK WHITE", "category": "Spray 50 ml", "unit": "Pcs", "t1": 39.71, "t2": 37.71, "t3": 35.71}, {"sr": 25, "code": "FG-0073", "barcode": "632556996904", "name": "SAND NOIR", "category": "Spray 50 ml", "unit": "Pcs", "t1": 45.22, "t2": 43.22, "t3": 41.22}, {"sr": 26, "code": "FG-0032", "barcode": "632556997581", "name": "NEXA", "category": "Spray 70 ml", "unit": "Pcs", "t1": 37.87, "t2": 35.87, "t3": 33.87}, {"sr": 27, "code": "FG-0079", "barcode": "632556997147", "name": "NEXA PRO", "category": "Spray 70 ml", "unit": "Pcs", "t1": 37.87, "t2": 35.87, "t3": 33.87}, {"sr": 28, "code": "FG-0128", "barcode": "609895695287", "name": "NEXA OUD", "category": "Spray 70 ml", "unit": "Pcs", "t1": 37.87, "t2": 35.87, "t3": 33.87}, {"sr": 29, "code": "FG-0129", "barcode": "609895695270", "name": "NEXA IMPERIAL OUD", "category": "Spray 70 ml", "unit": "Pcs", "t1": 37.87, "t2": 35.87, "t3": 33.87}, {"sr": 30, "code": "FG-0035", "barcode": "632556996836", "name": "LIQUID ASH", "category": "Spray 80 ml", "unit": "Pcs", "t1": 37.87, "t2": 35.87, "t3": 33.87}, {"sr": 31, "code": "FG-0063", "barcode": "632556996980", "name": "ROYAL BLOOM", "category": "Spray 100 ml", "unit": "Pcs", "t1": 37.87, "t2": 35.87, "t3": 33.87}, {"sr": 32, "code": "FG-0061", "barcode": "632556996997", "name": "NOIR OUD", "category": "Spray 100 ml", "unit": "Pcs", "t1": 37.87, "t2": 35.87, "t3": 33.87}, {"sr": 33, "code": "FG-0071", "barcode": "632556996911", "name": "IRIS DREAM", "category": "Spray 50 ml", "unit": "Pcs", "t1": 37.87, "t2": 35.87, "t3": 33.87}, {"sr": 34, "code": "FG-0021", "barcode": "632556997024", "name": "ESHAL POUR FEMME", "category": "Spray 100 ml", "unit": "Pcs", "t1": 37.87, "t2": 35.87, "t3": 33.87}, {"sr": 35, "code": "FG-0022", "barcode": "632556997000", "name": "ANABIA POUR FEMME", "category": "Spray 100 ml", "unit": "Pcs", "t1": 37.87, "t2": 35.87, "t3": 33.87}, {"sr": 36, "code": "FG-0065", "barcode": "632556997574", "name": "GREEN MUSK", "category": "Spray 60 ml", "unit": "Pcs", "t1": 43.38, "t2": 41.38, "t3": 39.38}, {"sr": 37, "code": "FG-0026", "barcode": "632556997093", "name": "ILLUSION", "category": "Spray 100 ml", "unit": "Pcs", "t1": 43.38, "t2": 41.38, "t3": 39.38}, {"sr": 38, "code": "FG-0027", "barcode": "632556997109", "name": "GLORIOUS", "category": "Spray 100 ml", "unit": "Pcs", "t1": 43.38, "t2": 41.38, "t3": 39.38}, {"sr": 39, "code": "FG-0067", "barcode": "632556997567", "name": "OUD VIOLET", "category": "Spray 60 ml", "unit": "Pcs", "t1": 43.38, "t2": 41.38, "t3": 39.38}, {"sr": 40, "code": "FG-0009", "barcode": "632556996775", "name": "NOUR HOMME", "category": "Spray 50 ml", "unit": "Pcs", "t1": 39.71, "t2": 37.71, "t3": 35.71}, {"sr": 41, "code": "FG-0029", "barcode": "632556996751", "name": "HEARTS DELIGHT", "category": "Spray 60 ml", "unit": "Pcs", "t1": 39.71, "t2": 37.71, "t3": 35.71}, {"sr": 42, "code": "FG-0103", "barcode": "6297845010514", "name": "ELORIA", "category": "Spray 100 ml", "unit": "Pcs", "t1": 36.04, "t2": 34.04, "t3": 32.04}, {"sr": 43, "code": "FG-0105", "barcode": "6297845571411", "name": "HONEY TOBAC", "category": "Spray 100 ml", "unit": "Pcs", "t1": 36.04, "t2": 34.04, "t3": 32.04}, {"sr": 44, "code": "FG-0104", "barcode": "6294500584847", "name": "VERONA", "category": "Spray 100 ml", "unit": "Pcs", "t1": 36.04, "t2": 34.04, "t3": 32.04}, {"sr": 45, "code": "FG-0007", "barcode": "632556996799", "name": "SIGNATURE", "category": "Spray 50 ml", "unit": "Pcs", "t1": 34.2, "t2": 32.2, "t3": 30.2}, {"sr": 46, "code": "FG-0005", "barcode": "632556996782", "name": "GAZAL", "category": "Spray 50 ml", "unit": "Pcs", "t1": 34.2, "t2": 32.2, "t3": 30.2}, {"sr": 47, "code": "FG-0001", "barcode": "632556996805", "name": "FEELINGS", "category": "Spray 50 ml", "unit": "Pcs", "t1": 34.2, "t2": 32.2, "t3": 30.2}, {"sr": 48, "code": "FG-0054", "barcode": "632556996737", "name": "DUBAI MUSK BLUE", "category": "Spray 40 ml", "unit": "Pcs", "t1": 39.71, "t2": 37.71, "t3": 35.71}, {"sr": 49, "code": "FG-0033", "barcode": "632556997604", "name": "EXCELLENCE", "category": "Spray 80 ml", "unit": "Pcs", "t1": 34.2, "t2": 32.2, "t3": 30.2}, {"sr": 50, "code": "FG-0031", "barcode": "632556996744", "name": "LOVE DROPS", "category": "Spray 60 ml", "unit": "Pcs", "t1": 34.2, "t2": 32.2, "t3": 30.2}, {"sr": 51, "code": "FG-0088", "barcode": "6298021521220", "name": "BLAZE WHITE", "category": "Spray 100 ml", "unit": "Pcs", "t1": 34.2, "t2": 32.2, "t3": 30.2}, {"sr": 52, "code": "FG-0087", "barcode": "6298021521213", "name": "BLAZE BLACK", "category": "Spray 100 ml", "unit": "Pcs", "t1": 34.2, "t2": 32.2, "t3": 30.2}, {"sr": 53, "code": "FG-0086", "barcode": "6298021521244", "name": "PURPLE BLAZE", "category": "Spray 100 ml", "unit": "Pcs", "t1": 34.2, "t2": 32.2, "t3": 30.2}, {"sr": 54, "code": "FG-0084", "barcode": "6298021521237", "name": "PINK BLAZE", "category": "Spray 100 ml", "unit": "Pcs", "t1": 34.2, "t2": 32.2, "t3": 30.2}, {"sr": 55, "code": "FG-0085", "barcode": "6298021521251", "name": "YELLOW BLAZE", "category": "Spray 100 ml", "unit": "Pcs", "t1": 34.2, "t2": 32.2, "t3": 30.2}, {"sr": 56, "code": "FG-0003", "barcode": "632556996812", "name": "MEMORIES", "category": "Spray 50 ml", "unit": "Pcs", "t1": 34.2, "t2": 32.2, "t3": 30.2}, {"sr": 57, "code": "FG-0041", "barcode": "632556997611", "name": "OPAL WHITE", "category": "Spray 40 ml", "unit": "Pcs", "t1": 30.53, "t2": 28.53, "t3": 26.53}, {"sr": 58, "code": "FG-0051", "barcode": "632556997666", "name": "PINK  OPAL", "category": "Spray 40 ml", "unit": "Pcs", "t1": 30.53, "t2": 28.53, "t3": 26.53}, {"sr": 59, "code": "FG-0043", "barcode": "632556997628", "name": "OPAL BLUE", "category": "Spray 40 ml", "unit": "Pcs", "t1": 30.53, "t2": 28.53, "t3": 26.53}, {"sr": 60, "code": "FG-0045", "barcode": "632556997659", "name": "YELLOW OPAL", "category": "Spray 40 ml", "unit": "Pcs", "t1": 30.53, "t2": 28.53, "t3": 26.53}, {"sr": 61, "code": "FG-0047", "barcode": "632556997116", "name": "AQUA OPAL", "category": "Spray 40 ml", "unit": "Pcs", "t1": 30.53, "t2": 28.53, "t3": 26.53}, {"sr": 62, "code": "FG-0049", "barcode": "632556997642", "name": "PURPLE OPAL", "category": "Spray 40 ml", "unit": "Pcs", "t1": 30.53, "t2": 28.53, "t3": 26.53}, {"sr": 63, "code": "FG-0068", "barcode": "632556997635", "name": "OPAL GREEN", "category": "Spray 40 ml", "unit": "Pcs", "t1": 30.53, "t2": 28.53, "t3": 26.53}];
+    const WHATSAPP_NUMBER = '971559786229';
+    const MANAGER_PIN = '2026';
+    const DUP_BARCODES = new Set(['632556996898', '632556996881']);
+
+    const state = {
+      qty: {},          // code -> number
+      customRate: {},   // code -> number
+      tierMode: 'auto',   // 'auto' | 't1' | 't2' | 't3' | 'vip'
+      locked: false,
+      vatRate: 5,
+      discount: 0,
+      search: '',
+      sizeFilter: 'ALL',
+      selectedOnly: false,
+    };
+
+    function readUrlTier() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const t = (params.get('tier') || '').toLowerCase();
+        if (t === '1' || t === 't1') { state.tierMode = 't1'; state.locked = true; }
+        else if (t === '2' || t === 't2') { state.tierMode = 't2'; state.locked = true; }
+        else if (t === '3' || t === 't3') { state.tierMode = 't3'; state.locked = true; }
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function fmtAED(n) {
+      return 'AED ' + Number(n || 0).toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getTotalQty() {
+      return Object.values(state.qty).reduce((a, b) => a + (Number(b) || 0), 0);
+    }
+
+    function getResolvedSlab() {
+      if (state.tierMode === 't1') return 't1';
+      if (state.tierMode === 't2') return 't2';
+      if (state.tierMode === 't3') return 't3';
+      if (state.tierMode === 'vip') return 't1';
+      const total = getTotalQty();
+      if (total >= 96) return 't3';
+      if (total >= 48) return 't2';
+      return 't1';
+    }
+
+    function getTierLabel(slab) {
+      if (state.tierMode === 'vip') return 'Custom / VIP Rate';
+      if (slab === 't3') return 'Tier 3 (8–12 Doz / 96+ pcs)';
+      if (slab === 't2') return 'Tier 2 (4–8 Doz / 48–95 pcs)';
+      return 'Tier 1 (1–4 Doz / 12–47 pcs)';
+    }
+
+    function getUnitRate(product, slab) {
+      const cr = state.customRate[product.code];
+      if (cr !== undefined && cr !== null && cr !== '' && Number(cr) > 0) {
+        return Number(cr);
+      }
+      return Number(product[slab]);
+    }
+
+    function calcTotals() {
+      const slab = getResolvedSlab();
+      let totalQty = 0;
+      let skuCount = 0;
+      let subtotal = 0;
+      const items = [];
+      for (const p of PRODUCTS) {
+        const q = Number(state.qty[p.code] || 0);
+        if (q > 0) {
+          const rate = getUnitRate(p, slab);
+          const line = Math.round(rate * q * 100) / 100;
+          totalQty += q;
+          skuCount += 1;
+          subtotal += line;
+          items.push({ ...p, qty: q, rate, line, isCustom: state.customRate[p.code] > 0 });
+        }
+      }
+      subtotal = Math.round(subtotal * 100) / 100;
+      const discount = Math.min(Math.max(0, Number(state.discount || 0)), subtotal);
+      const taxable = Math.max(0, Math.round((subtotal - discount) * 100) / 100);
+      const vat = Math.round(taxable * (state.vatRate / 100) * 100) / 100;
+      const grand = Math.round((taxable + vat) * 100) / 100;
+      return { slab, totalQty, skuCount, subtotal, discount, taxable, vat, grand, items };
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem('zamzam_order_v1', JSON.stringify({
+          qty: state.qty,
+          customRate: state.customRate,
+          tierMode: state.tierMode,
+          vatRate: state.vatRate,
+          discount: state.discount,
+        }));
+      } catch (e) {}
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem('zamzam_order_v1');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.qty) state.qty = parsed.qty;
+          if (parsed.customRate) state.customRate = parsed.customRate;
+          if (parsed.tierMode && !state.locked) state.tierMode = parsed.tierMode;
+          if (parsed.vatRate !== undefined) state.vatRate = Number(parsed.vatRate);
+          if (parsed.discount !== undefined) state.discount = Number(parsed.discount);
+        }
+      } catch (e) {}
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function renderAll() {
+      const totals = calcTotals();
+      const slab = totals.slab;
+      const showVipCol = state.tierMode === 'vip' && !state.locked;
+
+      // Update Tier buttons
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        const active = btn.dataset.tier === state.tierMode;
+        btn.classList.toggle('chip-active', active);
+        if (!active && btn.dataset.tier !== 'vip') {
+          btn.classList.add('bg-neutral-50', 'text-neutral-700');
+        } else if (active) {
+          btn.classList.remove('bg-neutral-50', 'text-neutral-700');
+        }
+      });
+
+      // Lock UI
+      document.getElementById('tierControlsGrid').classList.toggle('hidden', state.locked);
+      document.getElementById('lockedNotice').classList.toggle('hidden', !state.locked);
+      document.getElementById('lockedTierName').textContent = getTierLabel(slab);
+      document.getElementById('lockBtnText').textContent = state.locked ? 'Locked' : 'Lock for Customer';
+      document.getElementById('managerTipBox').classList.toggle('hidden', state.locked);
+      document.getElementById('vipColHeader').classList.toggle('hidden', !showVipCol);
+
+      // Update size chip styling
+      document.querySelectorAll('.size-chip').forEach(btn => {
+        const active = btn.dataset.size === state.sizeFilter;
+        btn.classList.toggle('chip-active', active);
+      });
+
+      const selBtn = document.getElementById('selectedOnlyBtn');
+      selBtn.classList.toggle('chip-active', state.selectedOnly);
+      document.getElementById('selectedBadgeCount').textContent = totals.skuCount;
+
+      // Filter products
+      const qLower = state.search.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        if (state.sizeFilter !== 'ALL' && p.category !== state.sizeFilter) return false;
+        if (state.selectedOnly && !(Number(state.qty[p.code]) > 0)) return false;
+        if (qLower) {
+          const hay = (p.name + ' ' + p.code + ' ' + p.barcode + ' ' + p.category).toLowerCase();
+          if (!hay.includes(qLower)) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById('productTableBody');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        tbody.innerHTML = filtered.map(p => {
+          const qty = Number(state.qty[p.code] || 0);
+          const rate = getUnitRate(p, slab);
+          const line = qty > 0 ? Math.round(rate * qty * 100) / 100 : 0;
+          const isDup = DUP_BARCODES.has(p.barcode);
+          const isCustom = state.customRate[p.code] > 0;
+          const rowCls = qty > 0 ? 'bg-[#FCF8EE] print-break-avoid' : 'hover:bg-neutral-50/80 print-break-avoid';
+          const dupBadge = (isDup && !state.locked)
+            ? `<span title="Duplicate barcode in source PDF" class="ml-1 inline-flex items-center px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">DUP</span>`
+            : '';
+          const vipCell = showVipCol
+            ? `<td class="py-2.5 px-3 text-right no-print">
+                 <input type="number" step="0.01" min="0" data-vip="${p.code}" value="${state.customRate[p.code] ?? ''}"
+                        placeholder="${Number(p[slab]).toFixed(2)}"
+                        class="w-20 text-right px-2 py-1 rounded-lg border border-blue-200 bg-blue-50/50 text-xs font-semibold text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+               </td>`
+            : '';
+          return `
+            <tr class="${rowCls}">
+              <td class="py-2.5 px-3 text-center text-xs text-neutral-400 font-medium">${p.sr}</td>
+              <td class="py-2.5 px-3">
+                <div class="font-bold text-neutral-900 text-xs sm:text-sm leading-tight">${escapeHtml(p.name)}</div>
+                <div class="text-[11px] text-neutral-500 mt-0.5 flex items-center gap-1.5 flex-wrap">
+                  <span class="font-semibold text-neutral-600">${p.code}</span>
+                  <span class="sm:hidden">• ${p.category}</span>
+                </div>
+              </td>
+              <td class="py-2.5 px-3 hidden sm:table-cell text-xs text-neutral-600 whitespace-nowrap">${p.category}</td>
+              <td class="py-2.5 px-3 hidden md:table-cell text-xs text-neutral-500 font-mono whitespace-nowrap">${p.barcode}${dupBadge}</td>
+              <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                <span class="text-xs sm:text-sm font-semibold ${isCustom ? 'text-blue-700' : 'text-neutral-900'}">${rate.toFixed(2)}</span>
+                ${isCustom ? '<div class="text-[10px] text-blue-600 font-semibold">VIP</div>' : ''}
+              </td>
+              ${vipCell}
+              <td class="py-2.5 px-3">
+                <div class="flex items-center justify-center gap-1 no-print">
+                  <button type="button" data-dec="${p.code}" class="w-7 h-7 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-700 font-bold text-xs">−</button>
+                  <input type="number" min="0" step="1" data-qty="${p.code}" value="${qty > 0 ? qty : ''}" placeholder="0"
+                         class="w-14 text-center py-1 rounded-lg border border-[#C9B78F] bg-[#FFFBF2] text-xs sm:text-sm font-bold text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#C59B38]" />
+                  <button type="button" data-inc="${p.code}" class="w-7 h-7 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-700 font-bold text-xs">+</button>
+                  <button type="button" data-doz="${p.code}" title="Add 1 Dozen (12 pcs)" class="hidden sm:inline-flex items-center px-1.5 h-7 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] font-bold">+12</button>
+                </div>
+                <div class="print-only text-center font-bold">${qty > 0 ? qty : ''}</div>
+              </td>
+              <td class="py-2.5 px-3 text-right font-bold text-xs sm:text-sm whitespace-nowrap ${qty > 0 ? 'text-neutral-900' : 'text-neutral-300'}">
+                ${qty > 0 ? line.toFixed(2) : '—'}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Sticky bar updates
+      document.getElementById('barQty').textContent = totals.totalQty.toLocaleString();
+      document.getElementById('barDoz').textContent = (totals.totalQty / 12).toFixed(1);
+      document.getElementById('barSkus').textContent = totals.skuCount;
+      document.getElementById('barTier').textContent = getTierLabel(slab);
+      document.getElementById('barTotal').textContent = fmtAED(totals.grand);
+
+      // Drawer summary updates
+      document.getElementById('drawerSubtitle').textContent = `${totals.skuCount} items • ${totals.totalQty} pcs (${(totals.totalQty/12).toFixed(1)} doz)`;
+      document.getElementById('sumSubtotal').textContent = fmtAED(totals.subtotal);
+      document.getElementById('sumDiscount').textContent = '- ' + fmtAED(totals.discount);
+      document.getElementById('discountRow').classList.toggle('hidden', totals.discount <= 0);
+      document.getElementById('vatLabel').textContent = state.vatRate > 0 ? `VAT (${state.vatRate}%)` : 'VAT (0% Export)';
+      document.getElementById('sumVat').textContent = fmtAED(totals.vat);
+      document.getElementById('sumGrand').textContent = fmtAED(totals.grand);
+
+      const drawerItems = document.getElementById('drawerItems');
+      if (totals.items.length === 0) {
+        drawerItems.innerHTML = `<div class="text-center py-12 text-neutral-400 text-xs">No products selected yet. Add quantities from the catalog.</div>`;
+      } else {
+        drawerItems.innerHTML = totals.items.map(it => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-xs">
+            <div class="min-w-0">
+              <div class="font-bold text-neutral-900 truncate">${escapeHtml(it.name)}</div>
+              <div class="text-neutral-500">${it.code} • ${it.qty} pcs × AED ${it.rate.toFixed(2)}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-bold text-neutral-900">${it.line.toFixed(2)}</span>
+              <button type="button" data-remove="${it.code}" class="text-neutral-400 hover:text-red-600 p-0.5" title="Remove">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Print sections sync
+      const cust = getCustomerData();
+      document.getElementById('printDate').textContent = 'Date: ' + new Date().toLocaleDateString('en-GB');
+      document.getElementById('printTierBadge').textContent = getTierLabel(slab);
+      document.getElementById('printCustomerBox').innerHTML = `
+        <div><strong>Company:</strong> ${escapeHtml(cust.company || '—')}</div>
+        <div><strong>Contact:</strong> ${escapeHtml(cust.name || '—')}</div>
+        <div><strong>Phone:</strong> ${escapeHtml(cust.phone || '—')}</div>
+        <div><strong>Email:</strong> ${escapeHtml(cust.email || '—')}</div>
+        <div><strong>Address:</strong> ${escapeHtml(cust.address || '—')}, ${escapeHtml(cust.emirate || '')}</div>
+        <div><strong>TRN:</strong> ${escapeHtml(cust.trn || '—')} | <strong>Payment:</strong> ${escapeHtml(cust.payment)}</div>
+      `;
+      document.getElementById('printTotalsContent').innerHTML = `
+        <div class="flex justify-between"><span>Total Qty:</span><strong>${totals.totalQty} pcs (${(totals.totalQty/12).toFixed(1)} doz)</strong></div>
+        <div class="flex justify-between"><span>Subtotal:</span><strong>${fmtAED(totals.subtotal)}</strong></div>
+        ${totals.discount > 0 ? `<div class="flex justify-between"><span>Discount:</span><strong>- ${fmtAED(totals.discount)}</strong></div>` : ''}
+        <div class="flex justify-between"><span>VAT (${state.vatRate}%):</span><strong>${fmtAED(totals.vat)}</strong></div>
+        <div class="flex justify-between text-sm border-t border-neutral-800 pt-1 mt-1"><span>GRAND TOTAL:</span><strong>${fmtAED(totals.grand)}</strong></div>
+      `;
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      saveLocal();
+    }
+
+    function getCustomerData() {
+      return {
+        company: document.getElementById('custCompany').value.trim(),
+        name: document.getElementById('custName').value.trim(),
+        phone: document.getElementById('custPhone').value.trim(),
+        email: document.getElementById('custEmail').value.trim(),
+        address: document.getElementById('custAddress').value.trim(),
+        emirate: document.getElementById('custEmirate').value.trim(),
+        trn: document.getElementById('custTRN').value.trim(),
+        payment: document.getElementById('custPayment').value,
+        notes: document.getElementById('custNotes').value.trim(),
+      };
+    }
+
+    function buildOrderText() {
+      const totals = calcTotals();
+      const c = getCustomerData();
+      const lines = [
+        '*ZAM ZAM PERFUMES LLC — WHOLESALE ORDER*',
+        '-----------------------------------',
+        `Date: ${new Date().toLocaleDateString('en-GB')}`,
+        `Price Slab: ${getTierLabel(totals.slab)}`,
+        '',
+        '*CUSTOMER DETAILS*',
+        `Company: ${c.company || '-'}`,
+        `Contact: ${c.name || '-'}`,
+        `Phone: ${c.phone || '-'}`,
+        `Email: ${c.email || '-'}`,
+        `Address: ${c.address || '-'}, ${c.emirate || '-'}`,
+        c.trn ? `TRN: ${c.trn}` : '',
+        `Payment: ${c.payment}`,
+        c.notes ? `Notes: ${c.notes}` : '',
+        '',
+        `*ORDER ITEMS (${totals.skuCount} SKUs | ${totals.totalQty} pcs)*`,
+      ].filter(Boolean);
+
+      totals.items.forEach((it, idx) => {
+        lines.push(`${idx + 1}. ${it.name} (${it.code}) — ${it.qty} pcs × AED ${it.rate.toFixed(2)} = AED ${it.line.toFixed(2)}${it.isCustom ? ' [VIP]' : ''}`);
+      });
+
+      lines.push('');
+      lines.push(`Subtotal: ${fmtAED(totals.subtotal)}`);
+      if (totals.discount > 0) lines.push(`Discount: - ${fmtAED(totals.discount)}`);
+      lines.push(`VAT (${state.vatRate}%): ${fmtAED(totals.vat)}`);
+      lines.push(`*GRAND TOTAL: ${fmtAED(totals.grand)}*`);
+      return lines.join('\n');
+    }
+
+    function validateBeforeSend() {
+      const totals = calcTotals();
+      if (totals.items.length === 0) {
+        showToast('Please add at least 1 product quantity first.');
+        return false;
+      }
+      const c = getCustomerData();
+      if (!c.company || !c.name || !c.phone || !c.address) {
+        showToast('Please fill Company, Contact, Phone & Address.');
+        closeDrawer();
+        document.getElementById('custCompany').focus();
+        return false;
+      }
+      return true;
+    }
+
+    function openDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      document.getElementById('orderDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+      document.getElementById('orderDrawer').classList.add('translate-x-full');
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Order summary copied!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Order summary copied!'); }
+      catch (e) { showToast('Could not copy automatically.'); }
+      document.body.removeChild(ta);
+    }
+
+    function downloadCsv() {
+      const totals = calcTotals();
+      if (totals.items.length === 0) { showToast('Add products before exporting CSV.'); return; }
+      const c = getCustomerData();
+      const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const rows = [
+        ['ZAM ZAM PERFUMES LLC - WHOLESALE ORDER'],
+        ['Company', c.company, 'Contact', c.name, 'Phone', c.phone],
+        ['Address', c.address, 'Emirate/Country', c.emirate, 'TRN', c.trn],
+        ['Price Slab', getTierLabel(totals.slab), 'Payment', c.payment, 'VAT %', state.vatRate],
+        [],
+        ['Sr No', 'Item Code', 'Barcode', 'Item Name', 'Size', 'Unit Rate (AED)', 'Qty (Pcs)', 'Line Total (AED)'],
+      ];
+      totals.items.forEach(it => {
+        rows.push([it.sr, it.code, "'" + it.barcode, it.name, it.category, it.rate.toFixed(2), it.qty, it.line.toFixed(2)]);
+      });
+      rows.push([], ['', '', '', '', 'Subtotal', '', totals.subtotal.toFixed(2)]);
+      if (totals.discount > 0) rows.push(['', '', '', '', 'Discount', '', (-totals.discount).toFixed(2)]);
+      rows.push(['', '', '', '', `VAT (${state.vatRate}%)`, '', totals.vat.toFixed(2)]);
+      rows.push(['', '', '', '', 'GRAND TOTAL (AED)', '', totals.grand.toFixed(2)]);
+
+      const csv = rows.map(r => r.map(esc).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ZamZam_Order_${(c.company || 'Draft').replace(/[^a-z0-9]/gi, '_')}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV downloaded!');
+    }
+
+    // Event wiring
+    document.getElementById('tierButtons').addEventListener('click', e => {
+      const btn = e.target.closest('.tier-btn');
+      if (!btn || state.locked) return;
+      state.tierMode = btn.dataset.tier;
+      renderAll();
+    });
+
+    document.getElementById('vatSelect').addEventListener('change', e => {
+      state.vatRate = Number(e.target.value);
+      renderAll();
+    });
+
+    document.getElementById('extraDiscount').addEventListener('input', e => {
+      state.discount = Math.max(0, Number(e.target.value) || 0);
+      renderAll();
+    });
+
+    document.getElementById('sizeChips').addEventListener('click', e => {
+      const btn = e.target.closest('.size-chip');
+      if (!btn) return;
+      state.sizeFilter = btn.dataset.size;
+      renderAll();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.search = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById('selectedOnlyBtn').addEventListener('click', () => {
+      state.selectedOnly = !state.selectedOnly;
+      renderAll();
+    });
+
+    document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+      state.search = '';
+      state.sizeFilter = 'ALL';
+      state.selectedOnly = false;
+      document.getElementById('searchInput').value = '';
+      renderAll();
+    });
+
+    document.getElementById('productTableBody').addEventListener('click', e => {
+      const inc = e.target.closest('[data-inc]');
+      const dec = e.target.closest('[data-dec]');
+      const doz = e.target.closest('[data-doz]');
+      if (inc) {
+        const c = inc.dataset.inc;
+        state.qty[c] = (Number(state.qty[c]) || 0) + 1;
+        renderAll();
+      } else if (dec) {
+        const c = dec.dataset.dec;
+        const next = Math.max(0, (Number(state.qty[c]) || 0) - 1);
+        if (next === 0) delete state.qty[c]; else state.qty[c] = next;
+        renderAll();
+      } else if (doz) {
+        const c = doz.dataset.doz;
+        state.qty[c] = (Number(state.qty[c]) || 0) + 12;
+        renderAll();
+      }
+    });
+
+    document.getElementById('productTableBody').addEventListener('input', e => {
+      const qInp = e.target.closest('[data-qty]');
+      const vInp = e.target.closest('[data-vip]');
+      if (qInp) {
+        const c = qInp.dataset.qty;
+        const val = parseInt(qInp.value, 10);
+        if (!val || val <= 0) delete state.qty[c]; else state.qty[c] = val;
+        // Update totals live without destroying focus
+        const totals = calcTotals();
+        document.getElementById('barQty').textContent = totals.totalQty.toLocaleString();
+        document.getElementById('barDoz').textContent = (totals.totalQty / 12).toFixed(1);
+        document.getElementById('barSkus').textContent = totals.skuCount;
+        document.getElementById('barTier').textContent = getTierLabel(totals.slab);
+        document.getElementById('barTotal').textContent = fmtAED(totals.grand);
+        document.getElementById('selectedBadgeCount').textContent = totals.skuCount;
+        saveLocal();
+      } else if (vInp) {
+        const c = vInp.dataset.vip;
+        const val = parseFloat(vInp.value);
+        if (!val || val <= 0) delete state.customRate[c]; else state.customRate[c] = val;
+        saveLocal();
+      }
+    });
+
+    document.getElementById('productTableBody').addEventListener('change', e => {
+      if (e.target.closest('[data-qty]') || e.target.closest('[data-vip]')) {
+        renderAll();
+      }
+    });
+
+    document.getElementById('drawerItems').addEventListener('click', e => {
+      const rem = e.target.closest('[data-remove]');
+      if (!rem) return;
+      delete state.qty[rem.dataset.remove];
+      renderAll();
+    });
+
+    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+    document.getElementById('toggleManagerBtn').addEventListener('click', () => {
+      document.getElementById('managerPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.getElementById('lockCustomerBtn').addEventListener('click', () => {
+      if (state.locked) {
+        document.getElementById('pinModal').classList.remove('hidden');
+        document.getElementById('pinModal').classList.add('flex');
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinError').classList.add('hidden');
+      } else {
+        state.locked = true;
+        renderAll();
+        showToast('Rate locked for customer view.');
+      }
+    });
+
+    document.getElementById('unlockBtn').addEventListener('click', () => {
+      document.getElementById('pinModal').classList.remove('hidden');
+      document.getElementById('pinModal').classList.add('flex');
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').classList.add('hidden');
+    });
+
+    document.getElementById('cancelPinBtn').addEventListener('click', () => {
+      document.getElementById('pinModal').classList.add('hidden');
+      document.getElementById('pinModal').classList.remove('flex');
+    });
+
+    document.getElementById('submitPinBtn').addEventListener('click', () => {
+      if (document.getElementById('pinInput').value.trim() === MANAGER_PIN) {
+        state.locked = false;
+        document.getElementById('pinModal').classList.add('hidden');
+        document.getElementById('pinModal').classList.remove('flex');
+        renderAll();
+        showToast('Manager controls unlocked.');
+      } else {
+        document.getElementById('pinError').classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('sendWhatsappBtn').addEventListener('click', () => {
+      if (!validateBeforeSend()) return;
+      const text = encodeURIComponent(buildOrderText());
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('copyOrderBtn').addEventListener('click', () => {
+      if (calcTotals().items.length === 0) { showToast('Add products first.'); return; }
+      copyText(buildOrderText());
+    });
+
+    document.getElementById('downloadCsvBtn').addEventListener('click', downloadCsv);
+
+    document.getElementById('printOrderBtn').addEventListener('click', () => {
+      closeDrawer();
+      setTimeout(() => window.print(), 150);
+    });
+
+    document.getElementById('openResetModalBtn').addEventListener('click', () => {
+      document.getElementById('resetModal').classList.remove('hidden');
+      document.getElementById('resetModal').classList.add('flex');
+    });
+
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      document.getElementById('resetModal').classList.add('hidden');
+      document.getElementById('resetModal').classList.remove('flex');
+    });
+
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state.qty = {};
+      state.customRate = {};
+      state.discount = 0;
+      document.getElementById('extraDiscount').value = '';
+      document.getElementById('resetModal').classList.add('hidden');
+      document.getElementById('resetModal').classList.remove('flex');
+      renderAll();
+      showToast('Order cleared.');
+    });
+
+    // Init
+    readUrlTier();
+    loadLocal();
+    document.getElementById('vatSelect').value = String(state.vatRate);
+    if (state.discount > 0) document.getElementById('extraDiscount').value = state.discount;
+    renderAll();
+  </script>
+</body>
+</html>
