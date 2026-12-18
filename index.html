@@ -198,12 +198,16 @@
               <option value="pct">+/− %</option>
             </select>
           </div>
-          <div class="col-span-1 sm:col-span-2">
-            <label for="vipAdjustVal" class="block text-[10px] font-semibold uppercase text-blue-900 mb-1">Adjust (+ or −)</label>
-            <input id="vipAdjustVal" type="number" step="0.01" placeholder="e.g. -3 or +5"
-                   class="w-full px-2.5 py-1.5 rounded-lg border border-blue-200 text-xs bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-400" />
+          <div class="col-span-2 sm:col-span-3">
+            <label for="vipAdjustVal" class="block text-[10px] font-semibold uppercase text-blue-900 mb-1">Adjust Amount</label>
+            <div class="flex items-center gap-1">
+              <button id="vipSignMinus" type="button" data-sign="-1" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-red-300 bg-red-600 text-white transition shrink-0">− Less</button>
+              <button id="vipSignPlus" type="button" data-sign="1" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-blue-200 bg-white text-blue-800 transition shrink-0">+ More</button>
+              <input id="vipAdjustVal" type="text" inputmode="decimal" placeholder="e.g. 3 or 5"
+                     class="w-full min-w-[60px] px-2.5 py-1.5 rounded-lg border border-blue-200 text-xs bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-400" />
+            </div>
           </div>
-          <div class="col-span-1 sm:col-span-3">
+          <div class="col-span-2 sm:col-span-2">
             <button id="applyBulkVipBtn" type="button"
                     class="w-full py-1.5 px-3 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition shadow-sm">
               Apply to All 63 Items
@@ -1303,14 +1307,31 @@
       copyText(url);
     });
 
+    let vipSign = -1;
+    function updateVipSignButtons() {
+      const mBtn = document.getElementById('vipSignMinus');
+      const pBtn = document.getElementById('vipSignPlus');
+      if (vipSign < 0) {
+        mBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-red-600 bg-red-600 text-white transition shrink-0';
+        pBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-blue-200 bg-white text-blue-800 transition shrink-0';
+      } else {
+        mBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-blue-200 bg-white text-red-700 transition shrink-0';
+        pBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-emerald-600 bg-emerald-600 text-white transition shrink-0';
+      }
+    }
+    document.getElementById('vipSignMinus').addEventListener('click', () => { vipSign = -1; updateVipSignButtons(); });
+    document.getElementById('vipSignPlus').addEventListener('click', () => { vipSign = 1; updateVipSignButtons(); });
+
     document.getElementById('applyBulkVipBtn').addEventListener('click', () => {
       const base = document.getElementById('vipBaseTier').value;
       const mode = document.getElementById('vipAdjustMode').value;
-      const val = parseFloat(document.getElementById('vipAdjustVal').value);
-      if (isNaN(val)) {
-        showToast('Enter a number like -3, +5, or -5%.');
+      const rawTxt = document.getElementById('vipAdjustVal').value.trim().replace(',', '.');
+      let rawNum = parseFloat(rawTxt);
+      if (isNaN(rawNum)) {
+        showToast('Enter a number like 3 or 5.');
         return;
       }
+      const val = (rawTxt.startsWith('-') || rawTxt.startsWith('+')) ? rawNum : Math.abs(rawNum) * vipSign;
       state.vipRule = { base, mode, val };
       state.customRate = {};
       PRODUCTS.forEach(p => {
@@ -1524,4 +1545,4 @@
     renderAll();
   </script>
 </body>
-      </html>
+  </html>
