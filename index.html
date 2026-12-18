@@ -106,6 +106,20 @@
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
 
+    <!-- VIP CUSTOMER QUOTE BANNER (Shown when opened via ?vip= link with shop name) -->
+    <div id="vipQuoteBanner" class="hidden bg-gradient-to-r from-[#141416] to-[#26231C] text-white rounded-2xl border border-[#C59B38]/60 px-4 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gold/20 border border-gold/40 flex items-center justify-center shrink-0">
+          <i data-lucide="crown" class="w-4 h-4 text-[#E5C365]"></i>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-[#E5C365] font-bold">Special Wholesale Quote</div>
+          <div class="text-sm font-bold text-white" id="vipQuoteBannerText">Prepared exclusively for your store</div>
+        </div>
+      </div>
+      <span class="text-[11px] px-2.5 py-1 rounded-full bg-white/10 text-[#E5C365] font-semibold border border-[#E5C365]/30">Exclusive Pricing</span>
+    </div>
+
     <!-- PRICING & RATE CONTROL PANEL (Manager / Tier Lock) -->
     <section id="managerPanel" class="bg-white rounded-2xl border border-[#E5DEC9] shadow-sm p-4 sm:p-5 no-print">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -152,6 +166,51 @@
           <input id="extraDiscount" type="number" min="0" step="0.01" placeholder="0.00"
                  class="w-full px-3 py-1.5 rounded-lg border border-neutral-300 text-xs font-medium bg-white focus:outline-none focus:ring-2 focus:ring-[#C59B38]" />
         </div>
+      </div>
+
+      <!-- Bulk Custom / VIP Rate Adjuster (Visible only when Custom / VIP tab is active) -->
+      <div id="vipBuilderBox" class="hidden mt-3 p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold text-blue-950 flex items-center gap-1.5">
+            <i data-lucide="sliders" class="w-3.5 h-3.5 text-blue-700"></i>
+            Quick Custom / VIP Rate Builder (T1, T2, T3 remain unchanged)
+          </div>
+          <button id="clearCustomRatesBtn" type="button" class="text-[11px] font-semibold text-blue-700 hover:underline">Reset Custom Rates</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-12 gap-2 items-end">
+          <div class="col-span-2 sm:col-span-3">
+            <label for="vipQuoteShop" class="block text-[10px] font-semibold uppercase text-blue-900 mb-1">Quote For (Shop Name)</label>
+            <input id="vipQuoteShop" type="text" placeholder="e.g. Al Safa Perfumes"
+                   class="w-full px-2.5 py-1.5 rounded-lg border border-blue-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-400" />
+          </div>
+          <div class="col-span-1 sm:col-span-2">
+            <label for="vipBaseTier" class="block text-[10px] font-semibold uppercase text-blue-900 mb-1">Base Tier</label>
+            <select id="vipBaseTier" class="w-full px-2 py-1.5 rounded-lg border border-blue-200 text-xs bg-white font-medium">
+              <option value="t1">Tier 1 (1–4 Doz)</option>
+              <option value="t2">Tier 2 (4–8 Doz)</option>
+              <option value="t3">Tier 3 (8–12 Doz)</option>
+            </select>
+          </div>
+          <div class="col-span-1 sm:col-span-2">
+            <label for="vipAdjustMode" class="block text-[10px] font-semibold uppercase text-blue-900 mb-1">Type</label>
+            <select id="vipAdjustMode" class="w-full px-2 py-1.5 rounded-lg border border-blue-200 text-xs bg-white font-medium">
+              <option value="aed">+/− AED / pc</option>
+              <option value="pct">+/− %</option>
+            </select>
+          </div>
+          <div class="col-span-1 sm:col-span-2">
+            <label for="vipAdjustVal" class="block text-[10px] font-semibold uppercase text-blue-900 mb-1">Adjust (+ or −)</label>
+            <input id="vipAdjustVal" type="number" step="0.01" placeholder="e.g. -3 or +5"
+                   class="w-full px-2.5 py-1.5 rounded-lg border border-blue-200 text-xs bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-400" />
+          </div>
+          <div class="col-span-1 sm:col-span-3">
+            <button id="applyBulkVipBtn" type="button"
+                    class="w-full py-1.5 px-3 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition shadow-sm">
+              Apply to All 63 Items
+            </button>
+          </div>
+        </div>
+        <p class="text-[11px] text-blue-800/80">Example: Pick <strong>Tier 1</strong>, type <strong>-3</strong> (cheaper) or <strong>+5</strong> (higher) → click Apply. You can still edit any single item manually below before clicking <strong>Copy Custom / VIP Link</strong>.</p>
       </div>
 
       <!-- One-Click Customer Links (Manager View Only) -->
@@ -474,6 +533,8 @@
       search: '',
       sizeFilter: 'ALL',
       selectedOnly: false,
+      vipShop: '',
+      vipRule: null,      // { base: 't1'|'t2'|'t3', mode: 'aed'|'pct', val: number }
     };
 
     let isCustomerLink = false;
@@ -485,12 +546,31 @@
         if (vip) {
           const decoded = JSON.parse(atob(decodeURIComponent(vip)));
           if (decoded && typeof decoded === 'object') {
-            state.customRate = decoded;
+            if (decoded.r && decoded.r.base) {
+              state.vipRule = decoded.r;
+              state.vipShop = decoded.s || '';
+              PRODUCTS.forEach(p => {
+                const baseVal = Number(p[decoded.r.base] || p.t1);
+                const next = decoded.r.mode === 'pct'
+                  ? baseVal * (1 + Number(decoded.r.val) / 100)
+                  : baseVal + Number(decoded.r.val);
+                state.customRate[p.code] = Math.max(0.01, Math.round(next * 100) / 100);
+              });
+              if (decoded.o && typeof decoded.o === 'object') {
+                Object.entries(decoded.o).forEach(([k, v]) => {
+                  if (Number(v) > 0) state.customRate[k] = Number(v);
+                });
+              }
+            } else {
+              state.customRate = decoded;
+            }
             state.tierMode = 'vip';
             state.locked = true;
             isCustomerLink = true;
           }
-        } else if (t === '1' || t === 't1') {
+        }
+        const shopParam = params.get('shop');
+        if (shopParam && !state.vipShop) state.vipShop = shopParam; else if (t === '1' || t === 't1') {
           state.tierMode = 't1'; state.locked = true; isCustomerLink = true;
         } else if (t === '2' || t === 't2') {
           state.tierMode = 't2'; state.locked = true; isCustomerLink = true;
@@ -661,6 +741,14 @@
       document.getElementById('lockBtnText').textContent = state.locked ? 'Locked' : 'Lock for Customer';
       document.getElementById('managerTipBox').classList.toggle('hidden', state.locked || isCustomerLink);
       document.getElementById('vipColHeader').classList.toggle('hidden', !showVipCol);
+      document.getElementById('vipBuilderBox').classList.toggle('hidden', !showVipCol);
+      const showQuoteBanner = isCustomerLink && state.tierMode === 'vip' && state.vipShop.trim().length > 0;
+      document.getElementById('vipQuoteBanner').classList.toggle('hidden', !showQuoteBanner);
+      if (showQuoteBanner) {
+        document.getElementById('vipQuoteBannerText').textContent = `Prepared exclusively for ${state.vipShop.trim()}`;
+        const compInp = document.getElementById('custCompany');
+        if (compInp && !compInp.value) compInp.value = state.vipShop.trim();
+      }
 
       // Update size chip styling
       document.querySelectorAll('.size-chip').forEach(btn => {
@@ -1181,15 +1269,67 @@
       else if (mode === 't2') url = `${base}?tier=2${vatSuffix}`;
       else if (mode === 't3') url = `${base}?tier=3${vatSuffix}`;
       else if (mode === 'vip') {
+        const shopName = document.getElementById('vipQuoteShop').value.trim();
         const customEntries = Object.entries(state.customRate).filter(([, v]) => Number(v) > 0);
-        if (customEntries.length === 0) {
-          showToast('First pick Custom/VIP tab and enter special rates on items.');
+        if (customEntries.length === 0 && !state.vipRule) {
+          state.tierMode = 'vip';
+          renderAll();
+          document.getElementById('vipAdjustVal').focus();
+          showToast('Custom / VIP tab opened — set +/− AED or % & click Apply.');
           return;
         }
-        const payload = encodeURIComponent(btoa(JSON.stringify(Object.fromEntries(customEntries))));
-        url = `${base}?vip=${payload}${vatSuffix}`;
+        let payloadObj;
+        if (state.vipRule) {
+          const overrides = {};
+          PRODUCTS.forEach(p => {
+            const baseVal = Number(p[state.vipRule.base] || p.t1);
+            const expected = Math.max(0.01, Math.round((state.vipRule.mode === 'pct'
+              ? baseVal * (1 + Number(state.vipRule.val) / 100)
+              : baseVal + Number(state.vipRule.val)) * 100) / 100);
+            const actual = Number(state.customRate[p.code]);
+            if (actual > 0 && Math.abs(actual - expected) > 0.005) overrides[p.code] = actual;
+          });
+          payloadObj = { r: state.vipRule, o: overrides, s: shopName };
+        } else {
+          payloadObj = Object.fromEntries(customEntries);
+        }
+        const payload = encodeURIComponent(btoa(JSON.stringify(payloadObj)));
+        const shopSuffix = (!state.vipRule && shopName) ? `&shop=${encodeURIComponent(shopName)}` : '';
+        url = `${base}?vip=${payload}${shopSuffix}${vatSuffix}`;
+        showToast(shopName ? `Custom VIP link copied for ${shopName}!` : 'Custom VIP link copied!');
+        copyText(url);
+        return;
       }
       copyText(url);
+    });
+
+    document.getElementById('applyBulkVipBtn').addEventListener('click', () => {
+      const base = document.getElementById('vipBaseTier').value;
+      const mode = document.getElementById('vipAdjustMode').value;
+      const val = parseFloat(document.getElementById('vipAdjustVal').value);
+      if (isNaN(val)) {
+        showToast('Enter a number like -3, +5, or -5%.');
+        return;
+      }
+      state.vipRule = { base, mode, val };
+      state.customRate = {};
+      PRODUCTS.forEach(p => {
+        const baseVal = Number(p[base] || p.t1);
+        const next = mode === 'pct' ? baseVal * (1 + val / 100) : baseVal + val;
+        state.customRate[p.code] = Math.max(0.01, Math.round(next * 100) / 100);
+      });
+      state.tierMode = 'vip';
+      renderAll();
+      const sign = val > 0 ? '+' : '';
+      showToast(`Applied ${sign}${val}${mode === 'pct' ? '%' : ' AED'} on ${base.toUpperCase()} to all 63 items!`);
+    });
+
+    document.getElementById('clearCustomRatesBtn').addEventListener('click', () => {
+      state.customRate = {};
+      state.vipRule = null;
+      document.getElementById('vipAdjustVal').value = '';
+      renderAll();
+      showToast('Custom rates reset.');
     });
 
     document.getElementById('tierButtons').addEventListener('click', e => {
@@ -1384,4 +1524,4 @@
     renderAll();
   </script>
 </body>
-              </html>
+      </html>
